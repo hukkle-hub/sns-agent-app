@@ -74,7 +74,7 @@
   .sb-prompt{color:#7a869a;font-size:10.5px;font-style:italic}
   @media (max-width:479px){ .sb-frame{width:96px} }
   .blogbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-  .bb{background:var(--bg);color:var(--ink);border:none;border-radius:7px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .bb{background:#ddd6c6;color:var(--ink);border:none;border-radius:7px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
   .bb-go{background:#e7f0ff;color:#2b5b9e}
   .cgroup{margin-bottom:18px;padding-bottom:12px;border-bottom:2px dashed #dbe2ee}
   .report{background:linear-gradient(180deg,#15203a,#101b2f);color:#e7eefb;border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(30,45,90,.18)}
@@ -405,7 +405,7 @@
   .ps-body{flex:1;min-width:0}
   .ps-plat{font-size:11px;font-weight:700;color:#2b6cb0}
   .ps-cap{font-size:10.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ps-btn{border:none;background:var(--bg);border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:13px}
+  .ps-btn{border:none;background:#ddd6c6;border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:13px}
   .ps-btn.del{background:#fdecef}
   .ps-chk{font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer}
   .ib-item{border:1px solid #e3e9f2;border-radius:11px;padding:11px 12px;margin-bottom:10px;background:#fbfcfe}
@@ -417,7 +417,7 @@
   .ib-tags{font-size:11px;color:#2f6fe0;margin-bottom:4px;word-break:break-all}
   .ib-meta{font-size:10.5px;color:var(--ink2);margin-bottom:6px}
   .ib-act{display:flex;flex-wrap:wrap;gap:6px}
-  .ib-btn{border:none;background:var(--bg);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:11.5px;font-weight:700;color:#2b3543}
+  .ib-btn{border:none;background:#ddd6c6;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:11.5px;font-weight:700;color:#2b3543}
   .ib-btn.copy{background:#2f6fe0;color:#fff;flex:1;min-width:120px}
   .ib-btn.done{background:#e6f7ee;color:var(--done)}
   .ib-btn.del{background:#fdecef;color:#c0392b}
@@ -463,7 +463,7 @@
     .sr-ta{width:100%;box-sizing:border-box;min-height:48px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-size:11.5px;font-family:inherit;resize:vertical;line-height:1.5;margin-bottom:6px;outline:none}
     .sr-ta:focus{border-color:var(--done)}
     .sr-btn{flex:1;border:none;border-radius:7px;background:var(--done);color:#06241a;font-weight:700;font-size:11px;padding:7px 6px;cursor:pointer;font-family:inherit}
-    .sr-btn.ghost{background:var(--bg);color:#34465e}
+    .sr-btn.ghost{background:#ddd6c6;color:#34465e}
     .sr-card{background:var(--card);border:1px solid #e6eaf2;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(30,55,100,.06)}
     .sr-hd{display:flex;align-items:center;gap:6px;padding:9px 11px;cursor:pointer;font-size:12px;font-weight:800;color:var(--ink);background:#fbfcfe;border-bottom:1px solid var(--bg)}
     .sr-hd:hover{background:#f1f5fb}
@@ -1318,6 +1318,7 @@ html[data-lay="stack"] .pv-d{position:fixed;left:0;right:0;bottom:0;top:auto;wid
   <div class="vtabs" id="vtabs">
     <button class="vtab on" data-group="make">✍️ 지시</button>
     <button class="vtab" data-group="approve">🖋 내 차례<span class="vtab-n" id="amBadge" hidden>0</span></button>
+    <button class="vtab" id="flowBtn" title="티스토리 글을 SNS와 홈페이지로">🚚 글 나르기</button>
     <button class="vtab" data-group="korean">말맞춤</button>
     <button class="vtab" data-group="dark">동심파괴</button>
     <button class="vtab" data-group="dept">🏢 팀</button>
@@ -1328,7 +1329,7 @@ html[data-lay="stack"] .pv-d{position:fixed;left:0;right:0;bottom:0;top:auto;wid
   <div class="topbar">
     <span id="workstat">🟢 근무 중</span>
     <span id="savestat">저장 대기</span>
-    <span id="appver" style="font-size:10px;color:var(--on-bg2);margin-left:8px">v374</span>
+    <span id="appver" style="font-size:10px;color:var(--on-bg2);margin-left:8px">v383</span>
     <span id="srvver" style="font-size:10px;margin-left:5px"></span>
     <button class="dock-toggle" id="dockToggle" title="작업공간 패널 켜기/끄기 (윈도우·태블릿)">🗂 작업공간</button>
     <button class="memobtn" id="memobtn">💾 메모장 저장</button>
@@ -1580,7 +1581,7 @@ var STATE = {
   darkFairy:{ selected:"빨간 모자", customTopic:"", dailyTarget:1, autoEnabled:true, lastAutoDay:"", autoCursor:0, drafts:[], generatedTopics:[], completedTopics:[], completedQueueIds:[], conclusionLedger:[], documentOnly:true, migrationVersion:381, canvasSize:"540x960", duration:15, fps:24, quality:"standard" },
   authToken:"", authed:false,
   metrics:null, calendar:null,
-  backendUrl:"",
+  backendUrl:"https://sns-agent-backend.onrender.com",
   seenJobIds:[],
   platforms:[
     { name:"유튜브",     dept:"publishing", connected:false, key:"", auto:true },
@@ -3278,6 +3279,22 @@ var AUTH = {
   logout: function(){ this.setToken(""); location.reload(); }
 };
 
+/* v383: 잠금을 켜면 서버로 가는 모든 요청에 출입증을 붙인다. 예전에는 apiFetch 로 부른 것만 붙어서 나머지 화면이 전부 막혔다 */
+(function(){
+  var raw=window.fetch.bind(window);
+  window.fetch=function(input, init){
+    try{
+      if(typeof input==="string" && typeof useBackend==="function" && useBackend()){
+        var o=backendOrigin(), h=AUTH.headers();
+        if(o && h.Authorization && (input===o || input.indexOf(o+"/")===0)){
+          init=Object.assign({}, init||{}); var hs=new Headers(init.headers||{}); if(!hs.has("Authorization")) hs.set("Authorization", h.Authorization); init.headers=hs;
+        }
+      }
+    }catch(_){ }
+    return raw(input, init);
+  };
+})();
+
 function showLoginGate(){
   if(document.getElementById("authGate")) return;
   var d = document.createElement("div");
@@ -3300,7 +3317,7 @@ function showLoginGate(){
     var msg = document.getElementById("authMsg");
     msg.textContent = "확인 중...";
     var r = await AUTH.login(pw);
-    if(r.ok){ d.remove(); if(r.warning) console.warn(r.warning); }
+    if(r.ok){ d.remove(); location.reload(); }
     else { msg.textContent = r.error; }
   };
   document.getElementById("authGo").onclick = go;
@@ -3553,6 +3570,7 @@ function renderOffice(){
   keys.forEach(function(id){ if(id==="ops")return; var mm=(STATE.deptMemory&&STATE.deptMemory[id])||[]; if(mm.length){ var la=mm[mm.length-1].at||0; if(la&&_nowO-la>24*3600000) staleN++; } });
   viewEl.innerHTML='<div class="o2-wrap">'
     +'<div class="o2-tools" style="display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0d0b16;-webkit-overflow-scrolling:touch">'
+      +'<button class="cbtn conn" id="obFlow" style="flex:none">🚚 글 나르기</button>'
       +'<button class="cbtn conn" id="obInbox" style="flex:none;position:relative">📮 발행함'+(( (STATE.pubInbox||[]).length)?'<span style="position:absolute;top:-6px;right:-6px;background:#e8433a;color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;line-height:16px;border-radius:9px;padding:0 3px">'+(STATE.pubInbox||[]).length+'</span>':'')+'</button>'
       +'<button class="cbtn conn" id="obAnalytics" style="flex:none">📈 성과</button>'
       +'<button class="cbtn conn" id="obWebtoon" style="flex:none">🎨 웹툰</button>'
@@ -3587,6 +3605,59 @@ function pubSchedListHtml(){
 async function pubSchedRefresh(){
   if(!useBackend()) return;
   try{ var r=await fetch(backendOrigin()+"/api/publish-schedules"); var d=await r.json(); if(Array.isArray(d)){ STATE.pubSchedules=d; saveState(); var l=document.getElementById("psList"); if(l) l.innerHTML=pubSchedListHtml(); } }catch(e){}
+}
+// ===== 🚚 글 나르기 (v383): 티스토리 글 → SNS · 홈페이지 =====
+var FLOW_EDIT="https://minanfarm.cafe24.com/disp/admin/editor/main?skin_no=4&skin_code=skin2&shop_no=1&editorFile=/minanfarm.html";
+function flowApi(path, body, wait){ return apiFetch("/api/flow/"+path, body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{}, wait).then(function(r){ return r.json().catch(function(){ return {error:"서버가 '글 나르기'를 아직 모르는 버전이에요. server.js를 v331로 올려 주세요."}; }); }).then(function(d){ if(!d||d.error) throw new Error((d&&d.error)||"응답이 비었어요"); return d; }); }
+document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#flowBtn")) openFlowModal(); });
+function openFlowModal(){
+  if(!useBackend()){ alert("먼저 설정 > AI 백엔드 URL을 넣어 주세요. 글 나르기는 서버가 있어야 움직여요."); return; }
+  var ov=document.createElement("div"); ov.className="modal-ov"; ov.id="flModal"; var D=null, open={}, ORDER=["instagram","thread","kakao","homepage"];
+  ov.innerHTML='<div class="modal-bx" role="dialog" aria-label="글 나르기" style="max-width:640px"><div style="display:flex;align-items:center;margin-bottom:6px"><div style="font-size:17px;font-weight:800;flex:1">🚚 글 나르기</div><button type="button" class="ib-btn" id="flClose" aria-label="닫기" style="min-width:44px;min-height:44px">✕</button></div>'
+    +'<div class="note" style="font-size:12.5px;line-height:1.55;margin-bottom:10px">티스토리에 올리면 여기로 모여요. 복사해서 올리고 ✅ 누르면 끝.</div><div id="flTop"></div><div id="flMsg" role="status" style="font-size:12.5px;margin:6px 0"></div><div id="flList"></div></div>';
+  document.body.appendChild(ov);
+  function $(s){ return ov.querySelector(s); }
+  function msg(t,bad){ $("#flMsg").innerHTML=t?'<span style="color:'+(bad?"#c0392b":"#1668c7")+'">'+esc(t)+'</span>':""; }
+  function wait(){ msg("서버 깨우는 중… (무료 서버라 처음엔 1분쯤 걸려요)"); }
+  function find(id){ return (D.flows||[]).filter(function(f){ return f.id===id; })[0]; }
+  function put(f){ D.flows=D.flows.map(function(x){ return x.id===f.id?f:x; }); draw(); }
+  function top(){
+    $("#flTop").innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><input id="flUrl" inputmode="url" placeholder="'+(D.blog?"글 주소를 붙여 넣어도 돼요":"내 티스토리 주소 (예: minanfarm.tistory.com)")+'" style="flex:1;min-width:190px;min-height:44px;padding:0 12px;border:1px solid #b9ad94;border-radius:9px;background:#fff;color:#1c2838;font-size:14px"><button type="button" class="ib-btn copy" id="flAdd" style="flex:none;min-height:44px">'+(D.blog?"가져오기":"연결")+'</button>'+(D.blog?'<button type="button" class="ib-btn" id="flScan" style="min-height:44px">🔄 새 글 찾기</button>':"")+'</div>'+(D.blog?'<div class="note" style="font-size:11.5px;margin-top:5px">연결된 블로그: '+esc(D.blog)+'</div>':"");
+  }
+  function draw(){
+    top();
+    $("#flList").innerHTML=(D.flows||[]).map(function(f){
+      var n=ORDER.filter(function(c){ return f.done[c]; }).length, on=open[f.id];
+      return '<div class="ib-item" data-f="'+esc(f.id)+'"><button type="button" data-a="open" aria-expanded="'+(!!on)+'" style="display:block;width:100%;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit"><span class="ib-hd"><span class="ib-ch">'+esc(f.kindName)+'</span><span class="ib-time">'+agoText(f.postedAt)+' · '+(n===4?"다 올렸어요":n+"/4")+'</span></span><span class="ib-title" style="display:block">'+esc(f.title)+'</span></button>'
+        +'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:7px"><span style="font-size:11.5px;color:#0e7a52">✅ 티스토리</span>'+ORDER.map(function(c){ return '<span style="font-size:11.5px;color:'+(f.done[c]?"#0e7a52":"#6b7585")+'">→ '+(f.done[c]?"✅ ":"")+esc(D.channels[c])+'</span>'; }).join("")+'</div>'
+        +(on?body(f):"")+'</div>';
+    }).join("")||'<div class="note" style="padding:22px 8px;text-align:center;font-size:13px">'+(D.blog?"아직 옮길 글이 없어요. 티스토리에 첫 글을 올리면 여기 나타나요.":"위에 티스토리 주소를 적으면 시작해요.")+'</div>';
+  }
+  function body(f){
+    return '<div style="margin-top:12px;border-top:1px solid #e3e9f2;padding-top:10px"><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center" role="group" aria-label="홈페이지 칸">'+Object.keys(D.kinds).map(function(k){ return '<button type="button" class="ib-btn" data-a="kind" data-k="'+k+'" aria-pressed="'+(k===f.kind)+'" style="min-height:40px'+(k===f.kind?";background:#1c2838;color:#fff":"")+'">'+esc(D.kinds[k])+'</button>'; }).join("")+'</div>'
+      +'<div style="display:flex;gap:6px;margin:10px 0"><button type="button" class="ib-btn" data-a="polish" style="flex:1;min-height:44px;background:#fdf3d3;color:#3a2c00"'+(D.ai?"":" disabled")+'>'+(D.ai?(f.polished?"✨ 다시 다듬기":"✨ 팀이 다듬기")+" (약 "+f.costKrw+"원)":"✨ 다듬기는 AI 열쇠를 넣으면 켜져요")+'</button><a class="ib-btn" href="'+esc(f.url)+'" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center;text-decoration:none">원문</a></div>'
+      +(f.warn&&f.warn.length?'<div style="background:#fff1ee;color:#a5281b;border-radius:9px;padding:9px 11px;font-size:12.5px;margin-bottom:9px">⚠️ 원문에 없는 숫자가 있어요: '+esc(f.warn.join(", "))+'. 올리기 전에 확인하세요.</div>':"")
+      +ORDER.map(function(c){ return '<div style="margin-bottom:12px"><label style="font-size:12.5px;font-weight:800;display:block;margin-bottom:4px">'+esc(D.channels[c])+'<textarea data-c="'+c+'" rows="'+(c==="kakao"?4:c==="homepage"?9:6)+'" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:400 13px/1.6 inherit;font-family:inherit;resize:vertical">'+esc(f.parts[c])+'</textarea></label>'
+        +'<div class="ib-act" style="margin-top:5px"><button type="button" class="ib-btn copy" data-a="copy" data-c="'+c+'" style="min-height:44px">📋 복사</button>'+(c==="homepage"?'<a class="ib-btn" href="'+FLOW_EDIT+'" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center;text-decoration:none;box-sizing:border-box">고치는 곳 열기</a>':"")+'<button type="button" class="ib-btn done" data-a="done" data-c="'+c+'" aria-pressed="'+(!!f.done[c])+'" style="min-height:44px">'+(f.done[c]?"✅ 올렸어요":"올렸으면 누르기")+'</button></div>'
+        +(c==="homepage"?'<div class="note" style="font-size:12px;margin-top:5px;line-height:1.5">\'고치는 곳\' 맨 아래, 마지막 줄(&lt;/script&gt;) 바로 위에 붙여 넣고 저장하세요.</div>':"")+'</div>'; }).join("")
+      +'<button type="button" class="ib-btn del" data-a="del" style="min-height:44px">목록에서 빼기</button></div>';
+  }
+  function load(scan){ return flowApi("list"+(scan?"?scan=1":""),null,wait).then(function(d){ D=d; draw(); msg(d.note?"블로그 새 글을 못 읽었어요: "+d.note+" 글 주소를 붙여 넣으면 바로 가져와요.":d.added?"새 글 "+d.added+"개를 가져왔어요.":scan?"새 글이 없어요.":"", !!(d.note&&d.blog)); if(!d.blog) msg(""); }); }
+  function fail(e){ msg(e.message||String(e),1); }
+  ov.addEventListener("change", function(e){ var c=e.target.getAttribute&&e.target.getAttribute("data-c"); if(!c) return; var f=find(e.target.closest("[data-f]").getAttribute("data-f")); f.parts[c]=e.target.value; flowApi("save",{id:f.id,channel:c,text:e.target.value}).then(function(){ msg("고친 글을 저장했어요."); }).catch(fail); });
+  ov.addEventListener("click", function(e){
+    if(e.target===ov||e.target.closest("#flClose")){ document.body.removeChild(ov); return; }
+    if(e.target.closest("#flScan")){ msg("새 글 찾는 중…"); load(1).catch(fail); return; }
+    if(e.target.closest("#flAdd")){ var v=$("#flUrl").value.trim(); if(!v) return msg("주소를 적어 주세요.",1); msg("가져오는 중…"); (D.blog||/\/[^\/\s]+$/.test(v.replace(/^https?:\/\//,""))?flowApi("add",{url:/^https?:/.test(v)?v:"https://"+v},wait).then(function(d){ open[d.flow.id]=1; return load(); }):flowApi("blog",{blog:v},wait).then(function(){ return load(1); })).catch(fail); return; }
+    var b=e.target.closest("[data-a]"); if(!b) return; var f=find(b.closest("[data-f]").getAttribute("data-f")), a=b.getAttribute("data-a"), c=b.getAttribute("data-c");
+    if(a==="open"){ open[f.id]=!open[f.id]; draw(); }
+    if(a==="copy") ibCopyText(ov.querySelector('[data-f="'+f.id+'"] textarea[data-c="'+c+'"]').value, b);
+    if(a==="kind") flowApi("save",{id:f.id,kind:b.getAttribute("data-k")}).then(function(d){ put(d.flow); }).catch(fail);
+    if(a==="done") flowApi("save",{id:f.id,channel:c,done:!f.done[c]}).then(function(d){ put(d.flow); }).catch(fail);
+    if(a==="polish"){ if((f.polished||Object.keys(f.done).length)&&!confirm("지금 글을 새로 다듬은 글로 바꿀까요? 직접 고친 내용과 올렸다는 표시가 지워져요.")) return; b.disabled=true; b.textContent="다듬는 중… (20~40초)"; msg(""); flowApi("polish",{id:f.id},wait).then(function(d){ put(d.flow); msg("다듬었어요. 읽어 보고 올려 주세요."); }).catch(function(x){ draw(); fail(x); }); }
+    if(a==="del"&&confirm("이 글을 목록에서 뺄까요? 티스토리 글은 그대로 있어요.")) flowApi("delete",{id:f.id}).then(function(){ return load(); }).catch(fail);
+  });
+  msg("불러오는 중…"); load().catch(fail);
 }
 // ===== 복사용 발행함 (Publish Inbox) — 자동발행 막힌 채널용 =====
 function pubInboxListHtml(){
@@ -3632,7 +3703,7 @@ async function ibCopyText(txt, btn){
 function openInboxModal(){
   var ov=document.createElement("div"); ov.className="modal-ov"; ov.id="ibModal";
   ov.innerHTML='<div class="modal-bx" style="max-width:540px">'
-    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">📮 발행함 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 복사→붙여넣기</span></div><button id="ibClose" style="border:none;background:var(--bg);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
+    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">📮 발행함 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 복사→붙여넣기</span></div><button id="ibClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
     +'<div class="note" style="margin-bottom:10px;background:#eef4ff;border:1px solid #d5e2fb;border-radius:9px;padding:8px 10px;font-size:11.5px;line-height:1.5">티스토리·네이버·다음은 자동발행이 막혀 있어, 팀이 완성한 글을 여기 담아둡니다. <b>📋 복사 → 해당 앱 에디터에 붙여넣기 → ✅ 완료</b>만 누르면 끝이에요.</div>'
     +'<div id="ibList">'+pubInboxListHtml()+'</div>'
     +'<div style="border-top:1px solid #eef1f6;margin-top:12px;padding-top:11px">'
@@ -4394,7 +4465,7 @@ function showTimeline(label, title, steps, startedAt, isFail){
       +'<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:14px;color:var(--ink)">📋 진행 내역 — '+esc(label)+'</div>'
       +(title?('<div style="font-size:11px;color:#8a94a6;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(title)+'</div>'):'')
       +'</div>'
-      +'<button id="tlClose" style="border:none;background:var(--bg);border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button></div>'
+      +'<button id="tlClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button></div>'
     +'<div style="padding:6px 16px;background:var(--card2);font-size:11px;color:#5a6472;border-bottom:1px solid #eef1f6">'
       +'단계 <b>'+steps.length+'개</b>'+(total?(' · 경과 <b>'+fmtDur(total)+'</b>'):'')
       +(function(){
@@ -4427,7 +4498,7 @@ function showJobFailure(idx){
   m.innerHTML='<div style="background:var(--card);width:100%;max-width:640px;max-height:86vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column">'
     +'<div style="display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #eef1f6">'
       +'<div style="flex:1;font-weight:800;font-size:14px;color:#c0392b">⚠️ '+esc(f.label)+' 실패</div>'
-      +'<button id="jfClose" style="border:none;background:var(--bg);border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button></div>'
+      +'<button id="jfClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button></div>'
     +'<div style="padding:14px 16px;overflow:auto;flex:1;font-size:12.5px;line-height:1.65;color:#2b3543">'
       +(f.title?('<div style="margin-bottom:10px"><b>작업</b><div style="color:#5a6472">'+esc(f.title)+'</div></div>'):'')
       +'<div style="margin-bottom:10px"><b>어느 단계에서</b><div style="background:var(--bg2);border-radius:8px;padding:8px 10px;margin-top:3px;color:#2b3543">'+esc(f.step)+'</div></div>'
@@ -4510,7 +4581,7 @@ function openCycleInterview(v, runBtn, stat){
     }).join("");
     m.innerHTML='<div style="background:var(--card);width:100%;max-width:640px;max-height:88vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column">'
       +'<div style="display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #eef1f6"><div style="flex:1;font-weight:800;font-size:14px;color:var(--ink)">\U0001F3A4 만들기 전에 3가지만</div>'
-      +'<button id="itvClose" style="border:none;background:var(--bg);border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">\u2715</button></div>'
+      +'<button id="itvClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">\u2715</button></div>'
       +'<div style="padding:14px 16px;overflow:auto;flex:1">'+body+'</div>'
       +'<div style="border-top:1px solid #eef1f6;padding:12px 16px;background:#fafbfd;display:flex;gap:8px">'
       +'<button id="itvSkip" class="cbtn" style="flex:1;justify-content:center;padding:11px">건너뛰고 실행</button>'
@@ -4654,7 +4725,7 @@ function cyResultModal(id, kind){
     m.innerHTML='<div style="background:var(--card);width:100%;max-width:640px;max-height:86vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column">'
       +'<div style="display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #eef1f6"><div style="flex:1;font-weight:800;font-size:14px;color:var(--ink)">'+esc(CY_LABEL[kind]||kind)+' · '+esc(d.topic||"")+'</div>'
       + (!isHtmlKind?'<button id="cyCopy" class="cbtn conn" style="padding:7px 12px">📋 복사</button>':'')
-      +'<button id="cyClose" style="border:none;background:var(--bg);border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button></div>'
+      +'<button id="cyClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button></div>'
       +'<div id="cyBody" style="padding:14px 16px;overflow:auto;flex:1">'+oseraCard(_o)+_vhtml+bodyHtml+'</div>'
       // 피드백 루프
       +'<div style="border-top:1px solid #eef1f6;padding:12px 16px;background:#fafbfd">'
@@ -5054,7 +5125,7 @@ function renderDesign(){
       +'<div style="font-size:12px;font-weight:800;color:#3a4658;margin-bottom:6px">무엇을 만들까요?</div>'
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'+kbtn+'</div>'
       +'<label style="font-size:12px;font-weight:800;color:#3a4658;display:block;margin-bottom:4px">브리프 · 원하는 느낌·내용 <span style="color:#e05a2b">*</span></label>'
-      +'<textarea id="dsBrief" rows="3" placeholder="예) 고흥 한우·특산물 브랜드 홈페이지. 고급스럽고 신뢰감. 상품 소개와 오시는 길 포함" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #d6deea;border-radius:9px;font-family:inherit;font-size:13px;margin-bottom:10px;resize:vertical"></textarea>'
+      +'<textarea id="dsBrief" rows="3" placeholder="예) 고흥 작은 농가 홈페이지. 고급스럽고 신뢰감. 상품 소개와 오시는 길 포함" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #d6deea;border-radius:9px;font-family:inherit;font-size:13px;margin-bottom:10px;resize:vertical"></textarea>'
       +'<label style="font-size:12px;font-weight:800;color:#3a4658;display:block;margin-bottom:4px">참고 URL <span style="font-weight:600;color:#9aa4b2">(선택)</span></label>'
       +'<input id="dsUrl" type="url" inputmode="url" placeholder="https://..." style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #d6deea;border-radius:9px;font-family:inherit;font-size:13px;margin-bottom:10px">'
       +'<label style="font-size:12px;font-weight:800;color:#3a4658;display:block;margin-bottom:4px">지시 메모 <span style="font-weight:600;color:#9aa4b2">(색·톤 등 · 선택)</span></label>'
@@ -5264,7 +5335,7 @@ function dsResultModal(id){
     m.innerHTML='<div style="background:var(--card);width:100%;max-width:640px;max-height:86vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column">'
       +'<div style="display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #eef1f6"><div style="flex:1;font-weight:800;font-size:14px;color:var(--ink)">'+esc(d.kindLabel||"디자인")+'</div>'
       +(isHtml?'':'<button id="dsCopy" class="cbtn conn" style="padding:7px 12px">📋 복사</button>')
-      +'<button id="dsClose" style="border:none;background:var(--bg);border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button></div>'
+      +'<button id="dsClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer">✕</button></div>'
       +'<div id="dsBody" style="padding:14px 16px;overflow:auto;flex:1">'+body+'</div>'
       +'<div style="border-top:1px solid #eef1f6;padding:12px 16px;background:#fafbfd">'
         +'<div style="font-size:12px;font-weight:800;color:#3a4658;margin-bottom:6px">🔁 고쳐줘</div>'
@@ -5504,7 +5575,7 @@ function renderLearn(){
     +'<div style="background:var(--card);border:1px solid #e6ebf2;border-radius:12px;padding:12px 13px;margin-bottom:12px">'
       +'<div style="font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:4px">🎬 AI 영상 기획 <span style="font-weight:600;font-size:10.5px;color:#8a94a6">— 콘셉트 + 콘텐츠 캘린더 + 장면 프롬프트</span></div>'
       +'<div class="note" style="margin-bottom:6px">제품/주제를 넣으면 <b>트렌드 리서치 → 후킹 콘셉트 → N일치 콘텐츠 플랜(장면 프롬프트 포함)</b>을 만들어요. 그 프롬프트를 힉스필드·Kling 등 영상툴에 넣어 제작하면 됩니다. 앱 닫아도 진행.</div>'
-      +'<textarea id="vpSource" placeholder="제품/주제 또는 URL — 예: 고흥 유자청, 한우 선물세트" style="width:100%;box-sizing:border-box;min-height:56px;padding:9px 11px;border:1px solid #d6deea;border-radius:9px;font-family:inherit;font-size:12px;margin-bottom:7px"></textarea>'
+      +'<textarea id="vpSource" placeholder="제품/주제 또는 URL — 예: 고흥 유자청, 석류" style="width:100%;box-sizing:border-box;min-height:56px;padding:9px 11px;border:1px solid #d6deea;border-radius:9px;font-family:inherit;font-size:12px;margin-bottom:7px"></textarea>'
       +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">'
         +'<div id="vpPlats" style="display:flex;gap:5px;flex:1">'
           +'<button type="button" class="vpchip" data-p="shorts" style="padding:6px 9px;border-radius:16px;border:1px solid #d6deea;background:var(--card);color:#5a6472;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer">유튜브 쇼츠</button>'
@@ -6792,7 +6863,7 @@ function openLearnModal(){
   }).join("");
   var ov=document.createElement("div"); ov.className="modal-ov"; ov.id="lnModal";
   ov.innerHTML='<div class="modal-bx" style="max-width:560px">'
-    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">📚 학습 스튜디오 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 보고 배워서 품질 향상</span></div><button id="lnClose" style="border:none;background:var(--bg);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
+    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">📚 학습 스튜디오 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 보고 배워서 품질 향상</span></div><button id="lnClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
     +'<div class="note" style="margin-bottom:10px;background:#eef7ff;border:1px solid #cfe4fb;border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.5">부서가 <b>실제 유튜브 영상을 화면까지 분석</b>하거나 <b>웹에서 고품질 사례를 조사</b>해 <b>품질 공식</b>을 쌓습니다. 쌓인 공식은 이후 모든 결과물에 자동 적용돼요.<br>✅ 접수 후 <b>앱을 닫아도 계속 진행</b>되고, 완료되면 <b>카카오톡</b>으로 알려드려요.</div>'
     +'<div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:5px">학습시킬 부서</div>'
     +'<select id="lnDept" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #d6deea;border-radius:9px;font-family:inherit;font-size:12.5px;margin-bottom:10px">'+opts+'</select>'
@@ -6882,7 +6953,7 @@ function pollLearnJob(jobId, ov, btn, oldTxt){
 function openProductModal(){
   var ov=document.createElement("div"); ov.className="modal-ov"; ov.id="pdModal";
   ov.innerHTML='<div class="modal-bx" style="max-width:600px">'
-    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">🛍️ 상품페이지 스튜디오 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 실제 HTML 페이지</span></div><button id="pdClose" style="border:none;background:var(--bg);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
+    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">🛍️ 상품페이지 스튜디오 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 실제 HTML 페이지</span></div><button id="pdClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
     +'<div class="note" style="margin-bottom:10px;background:#fff0f5;border:1px solid #ffd9e6;border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.5">디자인팀(윤소희) 부서가 <b>축적한 품질 공식</b>을 적용해 <b>완성형 HTML 상품페이지</b>를 만들어요.<br>✅ 접수 후 <b>앱을 닫아도 계속 제작</b>되고, 완료되면 <b>카카오톡 알림</b> + <b>콘텐츠 탭</b>에 저장됩니다. 콘텐츠 탭에서 <b>수정·추가</b>도 가능해요.</div>'
     +'<div style="display:flex;gap:8px;margin-bottom:10px"><button class="cbtn" id="pdLearn" style="flex:1;justify-content:center">📚 명품페이지 학습시키기</button><span class="note" id="pdLearnStat" style="flex:1;font-size:10.5px;align-self:center"></span></div>'
     +'<input id="pdBrand" placeholder="브랜드명 (기본: 민앤팜)" style="width:100%;box-sizing:border-box;padding:8px 11px;border:1px solid #d6deea;border-radius:9px;font-family:inherit;font-size:12.5px;margin-bottom:6px">'
@@ -7046,7 +7117,7 @@ function bindProductResult(ov, html, name){
 function openWebtoonModal(){
   var ov=document.createElement("div"); ov.className="modal-ov"; ov.id="wtModal";
   ov.innerHTML='<div class="modal-bx" style="max-width:560px">'
-    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">🎨 웹툰 스튜디오 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 콘티+작화 프롬프트</span></div><button id="wtClose" style="border:none;background:var(--bg);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
+    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">🎨 웹툰 스튜디오 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 콘티+작화 프롬프트</span></div><button id="wtClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
     +'<div class="note" style="margin-bottom:10px;background:#f4f0ff;border:1px solid #ddd2f5;border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.5">PD·작가·연출이 함께 <b>컷별 콘티 + 작화 프롬프트</b>를 만들어요. 프롬프트를 나노바나나/Gemini에 붙여넣어 그림을 만들고 순서대로 이어붙이면 웹툰 완성입니다.</div>'
     +'<div style="font-size:12px;font-weight:800;color:var(--ink);margin-bottom:5px">형식</div>'
     +'<div style="display:flex;gap:6px;margin-bottom:6px">'
@@ -7127,7 +7198,7 @@ function openWebtoonModal(){
 function openAnalyticsModal(){
   var ov=document.createElement("div"); ov.className="modal-ov"; ov.id="anModal";
   ov.innerHTML='<div class="modal-bx" style="max-width:600px">'
-    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">📊 유튜브 분석·댓글 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 강민서</span></div><button id="anClose" style="border:none;background:var(--bg);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
+    +'<div style="display:flex;align-items:center;margin-bottom:8px"><div style="font-size:16px;font-weight:800;flex:1">📊 유튜브 분석·댓글 <span style="font-size:11px;font-weight:600;color:#8a94a6">— 강민서</span></div><button id="anClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
     +'<div style="display:flex;gap:6px;margin-bottom:9px"><button class="cbtn conn" data-antab="performance" style="flex:1;justify-content:center">영상 성과</button><button class="cbtn" data-antab="comments" style="flex:1;justify-content:center">댓글 관리</button></div>'
     +'<div id="anBody">'+analyticsPanelHtml()+'</div>'
     +'<button class="cbtn conn" id="anCollect" style="width:100%;justify-content:center;margin-top:10px">🔄 실제 통계 수집</button>'
@@ -7191,7 +7262,7 @@ function openPubSchedModal(){
   var plats=(STATE.platforms||[]).map(function(p){ return '<label class="ps-chk"><input type="checkbox" class="ps-plat-cb" value="'+escapeHtml(p.name)+'"> '+escapeHtml(p.name)+(p.connected?'':' <span style="color:#c0392b;font-size:9px">(미연결)</span>')+'</label>'; }).join("");
   var ov=document.createElement("div"); ov.className="modal-ov"; ov.id="psModal";
   ov.innerHTML='<div class="modal-bx" style="max-width:520px">'
-    +'<div style="display:flex;align-items:center;margin-bottom:10px"><div style="font-size:16px;font-weight:800;flex:1">⏰ 예약 외부발행</div><button id="psClose" style="border:none;background:var(--bg);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
+    +'<div style="display:flex;align-items:center;margin-bottom:10px"><div style="font-size:16px;font-weight:800;flex:1">⏰ 예약 외부발행</div><button id="psClose" style="border:none;background:#ddd6c6;color:#1c2838;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px">✕</button></div>'
     +'<div class="note" style="margin-bottom:10px;background:'+(reqAppr?'#eefaf3':'#fff7ed')+';border:1px solid '+(reqAppr?'#cfeede':'#ffe1bf')+';border-radius:9px;padding:8px 10px">📲 예약 시각이 되면 <b>카카오톡으로 "진행 확인"</b>을 보내요. ✅승인을 눌러야 실제 발행됩니다.'+(reqAppr?'':' <br><span style="color:#b9651a">전역 "발행 전 승인"이 꺼져 있어도, 예약 발행은 항상 카카오 확인을 거쳐요.</span>')+'</div>'
     +'<div id="psList" style="margin-bottom:12px;max-height:180px;overflow:auto">'+pubSchedListHtml()+'</div>'
     +'<div style="border-top:1px solid #eef1f6;padding-top:11px;margin-bottom:12px">'
@@ -7306,6 +7377,7 @@ function renderOfficeBoard(){
   var staleN=0; keys.forEach(function(id){ if(id==="ops")return; var mm=(STATE.deptMemory&&STATE.deptMemory[id])||[]; if(mm.length){ var la=mm[mm.length-1].at||0; if(la&&_now-la>24*3600000) staleN++; } });
   viewEl.innerHTML='<div class="ob-wrap">'
     +'<div class="ob-toolbar"><div class="ob-title">🏢 부서 보드 — 각 부서에 따로 지시</div>'
+      +'<button class="cbtn conn" id="obFlow">🚚 글 나르기</button>'
       +'<button class="cbtn conn" id="obInbox" style="position:relative">📮 발행함'+(( (STATE.pubInbox||[]).length)?'<span style="position:absolute;top:-6px;right:-6px;background:#e8433a;color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;line-height:16px;border-radius:9px;padding:0 3px">'+(STATE.pubInbox||[]).length+'</span>':'')+'</button>'
       +'<button class="cbtn conn" id="obAnalytics">📈 성과</button>'
       +'<button class="cbtn conn" id="obWebtoon">🎨 웹툰</button>'
@@ -7319,6 +7391,7 @@ function renderOfficeBoard(){
 function bindOffice(){
   var keys=officePeople();
   var obs=document.getElementById("obSched"); if(obs) obs.addEventListener("click", openPubSchedModal);
+  var obf=document.getElementById("obFlow"); if(obf) obf.addEventListener("click", openFlowModal);
   var obi=document.getElementById("obInbox"); if(obi) obi.addEventListener("click", openInboxModal);
   var oba=document.getElementById("obAnalytics"); if(oba) oba.addEventListener("click", openAnalyticsModal);
   var obw=document.getElementById("obWebtoon"); if(obw) obw.addEventListener("click", openWebtoonModal);
