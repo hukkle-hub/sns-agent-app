@@ -172,7 +172,7 @@ function draw(){
     if(GO&&p.day===D.today){ var nw=GO.items.filter(function(i){ return i.type!=="지원"; }).slice(0,6), du=GO.items.filter(function(i){ return i.type==="지원"&&i.end&&i.scope!=="전국"; }).sort(function(a,b){ return a.end<b.end?-1:1; }).slice(0,3);
       h+=sec("고흥 소식",'<a href="./goheung.html" style="color:inherit">모두 보기</a>')+'<div class="g2">'+nw.map(function(i){ return gl(i.title,i.by,i.url); }).join("")+du.map(function(i){ return gl(i.title,"지원사업 · "+(+i.end.slice(5,7))+"월 "+(+i.end.slice(8))+"일까지",i.url); }).join("")+'</div>'; }
     if(p.flow.length) h+=sec("흐름",p.days?"지난 "+p.days+"일과 견줘 봤어요":"오늘이 첫날이라 내일부터 견줘요")+'<div class="g2">'+p.flow.map(function(a){ return art(a); }).join("")+'</div>';
-    if(p.money.length) h+=sec("경제 · 주식","무슨 일이 왜 있었는지만 적어요")+'<div class="g3">'+p.money.map(function(a){ return art(a); }).join("")+'</div>';
+    if(p.money.length) h+=sec("경제 · 주식",'<a href="./stock.html" style="color:inherit">종목·공시·상장 보기</a>')+'<div class="g3">'+p.money.map(function(a){ return art(a); }).join("")+'</div>';
     if(p.ideas.length) h+=sec("우리 일에 써 보기")+p.ideas.map(function(a){ return '<div class="idea">'+(a.where?'<b>'+esc(a.where)+'</b>':"")+esc(a.t)+'</div>'; }).join("");
     if(p.watch.length) h+=sec("내가 보는 낱말",p.days?"오늘 · 지난 평균":"오늘 나온 횟수")+'<table class="wt"><tbody>'+p.watch.map(function(w){ return '<tr><td>'+esc(w.w)+'</td><td>'+w.c+(w.a===null?"":" · "+w.a)+'</td><td style="width:100%">'+(w.title?(safe(w.url)?'<a href="'+esc(w.url)+'" target="_blank" rel="noopener noreferrer">'+esc(w.title)+'</a>':esc(w.title)):'<span style="color:var(--sub)">오늘은 소식이 없어요</span>')+'</td></tr>'; }).join("")+'</tbody></table>';
   }

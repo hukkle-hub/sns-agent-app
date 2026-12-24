@@ -1328,6 +1328,7 @@ html[data-lay="stack"] .pv-d{position:fixed;left:0;right:0;bottom:0;top:auto;wid
     <button class="vtab" id="finalBtn" title="매일 아침 올라오는 완성본">🎬 완성본</button>
     <button class="vtab" id="paperBtn" title="매일 아침 올라오는 신문">🗞 신문</button>
     <button class="vtab" id="goBtn" title="고흥에 관한 소식과 지원사업">📍 고흥</button>
+    <button class="vtab" id="stockBtn" title="종목·공시·상장·거래 정보">📈 주식</button>
     <button class="vtab" id="flowBtn" title="티스토리 글을 SNS와 홈페이지로">🚚 글 나르기</button>
     <button class="vtab" data-group="korean">말맞춤</button>
     <button class="vtab" data-group="dark">동심파괴</button>
@@ -1339,7 +1340,7 @@ html[data-lay="stack"] .pv-d{position:fixed;left:0;right:0;bottom:0;top:auto;wid
   <div class="topbar">
     <span id="workstat">🟢 근무 중</span>
     <span id="savestat">저장 대기</span>
-    <span id="appver" style="font-size:10px;color:var(--on-bg2);margin-left:8px">v389</span>
+    <span id="appver" style="font-size:10px;color:var(--on-bg2);margin-left:8px">v390</span>
     <span id="srvver" style="font-size:10px;margin-left:5px"></span>
     <button class="dock-toggle" id="dockToggle" title="작업공간 패널 켜기/끄기 (윈도우·태블릿)">🗂 작업공간</button>
     <button class="memobtn" id="memobtn">💾 메모장 저장</button>
@@ -3630,6 +3631,7 @@ async function pubSchedRefresh(){
 var FLOW_EDIT="https://minanfarm.cafe24.com/disp/admin/editor/main?skin_no=4&skin_code=skin2&shop_no=1&editorFile=/minanfarm.html";
 function flowApi(path, body, wait){ return apiFetch("/api/flow/"+path, body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{}, wait).then(function(r){ return r.json().catch(function(){ return {error:"서버가 '글 나르기'를 아직 모르는 버전이에요. server.js를 v331로 올려 주세요."}; }); }).then(function(d){ if(!d||d.error) throw new Error((d&&d.error)||"응답이 비었어요"); return d; }); }
 document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#flowBtn")) openFlowModal(); });
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#stockBtn")){ try{ saveState(); }catch(x){} location.href="./stock.html"; } });
 document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#goBtn")){ try{ saveState(); }catch(x){} location.href="./goheung.html"; } });
 document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#paperBtn")){ try{ saveState(); }catch(x){} location.href="./paper.html"; } });
 document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#finalBtn")){ try{ saveState(); }catch(x){} location.href="./finals.html"; } });
