@@ -140,7 +140,7 @@ function login(){
   main.innerHTML='<div class="login"><h1>들어가기</h1><form id="lf"><label class="lab" for="pw" style="display:block">비밀번호</label><input type="password" id="pw" autocomplete="current-password"><button class="b k" type="submit">들어가기</button></form><p id="msg" class="msg" role="status"></p><div id="nopw"></div></div>';
   $("#lf").addEventListener("submit",function(e){ e.preventDefault(); var v=$("#pw").value, b=$("#lf button"); if(!v) return say("비밀번호를 적어 주세요.",true); b.disabled=true; say("확인하는 중이에요.");
     call("/api/login",{password:v}).then(function(d){ if(!d.token) throw new Error("비밀번호가 맞지 않아요."); tok(d.token); say(""); start(); }).catch(function(x){ if(x.auth) say("비밀번호가 맞지 않아요.",true); else fail(x); }).finally(function(){ b.disabled=false; }); });
-  call("/api/auth-check").then(function(d){ var n=$("#nopw"); if(n&&d.required&&!d.passwordSet) n.innerHTML='<div class="note y"><b>아직 비밀번호를 정하지 않았어요.</b><ol><li>Render 설정을 엽니다.</li><li><b>ADMIN_PASSWORD</b>에 긴 비밀번호를 넣습니다.</li><li><b>SUPABASE_KEY</b>에 service_role 키를 넣습니다.</li><li>저장하고 몇 분 뒤 여기로 돌아옵니다.</li></ol><a class="b" target="_blank" rel="noopener" href="'+RENDER+'">Render 설정 열기</a></div>'; }).catch(fail);
+  call("/api/auth-check").then(function(d){ var n=$("#nopw"); if(n&&d.required&&!d.passwordSet) n.innerHTML='<div class="note y"><b>아직 비밀번호를 정하지 않았어요.</b><ol><li>Render 설정을 엽니다.</li><li><b>ADMIN_PASSWORD</b>에 긴 비밀번호를 넣습니다.</li><li><b>SUPABASE_KEY</b>에 Supabase의 Secret key를 넣습니다.</li><li>저장하고 몇 분 뒤 여기로 돌아옵니다.</li></ol><a class="b" target="_blank" rel="noopener" href="'+RENDER+'">Render 설정 열기</a></div>'; }).catch(fail);
 }
 
 /* 계산 */
