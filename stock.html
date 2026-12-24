@@ -172,7 +172,7 @@ function draw(){ var e=D.ed, h='<div class="mast"><h1>주식</h1><p>'+(e?when(e.
   if(e){ h+=grp("외국인·기관이 사고판 종목","기사에 나온 것",e.flow,function(a){ return card(a,tag(a.who)+tag(a.act,dir(a.act))); })
     +grp("거래가 몰리고 크게 움직인 종목","",e.hot,function(a){ return card(a,tag(a.move,dir(a.move))); })
     +grp("새로 상장하는 회사","청약·공모가·상장일",e.ipo,function(a){ return card(a,tag(a.when,"y")+tag(a.price?"공모가 "+a.price:"")); })
-    +grp("실적","",e.earn,function(a){ return card(a); }); }
+    +grp("실적","",e.earn,function(a){ return card(a,/추정|예상|전망/.test(a.s)?tag("예상이에요","y"):tag("발표")); }); }
   var K=D.kinds.filter(function(k){ return D.dart.some(function(i){ return i.k===k.k; }); }), L=D.dart.filter(function(i){ return !dk||i.k===dk; }), kd=D.kinds.filter(function(k){ return k.k===dk; })[0];
   h+=sec("회사가 직접 낸 공시","전자공시(DART) · 최근 7일")+(D.dart.length?'<div class="fl"><button type="button" data-dk="" aria-pressed="'+(!dk)+'">모두</button>'+K.map(function(k){ return '<button type="button" data-dk="'+esc(k.k)+'" aria-pressed="'+(dk===k.k)+'">'+esc(k.k)+'</button>'; }).join("")+'</div>'+(kd?'<p class="ex">'+esc(kd.d)+'</p>':"")+L.slice(0,more).map(dt).join("")+(L.length>more?'<button type="button" class="b" id="more" style="width:100%;margin-top:16px">더 보기</button>':""):'<p style="margin:12px 0 0;color:var(--sub);font-size:15px">장이 열리는 날 아침부터 10분마다 모아요.</p>');
   if(e) h+=grp("증권사 의견","증권사 말이에요. 우리 의견이 아니에요",e.report,function(a){ return card(a,tag(a.by)); })+grp("조심할 종목","거래정지·투자경고",e.caution,function(a){ return card(a,tag("주의","dn")); })+grp("앞으로 일정","",e.cal,function(a){ return card(a,tag(a.when,"y")); });
