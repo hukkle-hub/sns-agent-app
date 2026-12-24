@@ -1,15 +1,25 @@
 {
-  "name": "SNS 에이전트 운영 플랫폼",
-  "short_name": "에이전트 플랫폼",
-  "description": "콘솔·모바일·카카오톡 통합 AI 에이전트 운영 플랫폼",
+  "name": "민앤팜 팀에이전트",
+  "short_name": "팀에이전트",
+  "description": "티스토리 글을 SNS와 홈페이지로",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#05070c",
-  "theme_color": "#070a10",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

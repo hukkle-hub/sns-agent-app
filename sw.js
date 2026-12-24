@@ -1,5 +1,5 @@
 // ===== Service Worker — 항상 최신 유지(캐시 갇힘 근본 차단) =====
-const CACHE = "agent-platform-v383";
+const CACHE = "agent-platform-v384";
 const ASSETS = ["./manifest.json","./icon-192.png","./icon-512.png","./assets/malmatchum-presenter-poses.png","./assets/malmatchum-lounge-bgm-sfx.mp3"]; // HTML/sw는 캐시 목록에서 제외(항상 새로 받음)
 
 self.addEventListener("install", e => {
@@ -33,7 +33,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
 
   // sw.js 자체와 HTML은 항상 네트워크에서 새로(캐시 무효화). 캐시 갇힘의 근본 차단.
-  if (isDoc(req) || url.pathname.endsWith("/sw.js") || url.pathname.endsWith("index.html")) {
+  if (isDoc(req) || url.pathname.endsWith("/sw.js") || url.pathname.endsWith(".html")) {
     e.respondWith(
       fetch(req, { cache: "no-store" })
         .then(r => {
