@@ -1325,6 +1325,7 @@ html[data-lay="stack"] .pv-d{position:fixed;left:0;right:0;bottom:0;top:auto;wid
   <div class="vtabs" id="vtabs">
     <button class="vtab on" data-group="make">✍️ 지시</button>
     <button class="vtab" data-group="approve">🖋 내 차례<span class="vtab-n" id="amBadge" hidden>0</span></button>
+    <button class="vtab" id="crewBtn" title="에이전트가 보고 온 것과 여쭐 것">📋 사무실</button>
     <button class="vtab" id="finalBtn" title="매일 아침 올라오는 완성본">🎬 완성본</button>
     <button class="vtab" id="paperBtn" title="매일 아침 올라오는 신문">🗞 신문</button>
     <button class="vtab" id="goBtn" title="고흥에 관한 소식과 지원사업">📍 고흥</button>
@@ -3636,6 +3637,7 @@ document.addEventListener("click",function(e){ if(e.target.closest&&e.target.clo
 document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#trendBtn")){ try{ saveState(); }catch(x){} location.href="./trend.html"; } });
 document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#goBtn")){ try{ saveState(); }catch(x){} location.href="./goheung.html"; } });
 document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#paperBtn")){ try{ saveState(); }catch(x){} location.href="./paper.html"; } });
+document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#crewBtn")){ try{ saveState(); }catch(x){} location.href="./crew.html"; } });
 document.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest("#finalBtn")){ try{ saveState(); }catch(x){} location.href="./finals.html"; } });
 /* v385: 글 나르기는 flow.html 한 곳에서만 한다(같은 화면이 둘이면 한쪽만 고쳐져 어긋난다) */
 function openFlowModal(){ try{ saveState(); }catch(e){} location.href="./flow.html"; }
