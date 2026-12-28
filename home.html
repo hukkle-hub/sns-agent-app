@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>민앤팜 팀에이전트</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#141414;--sub:#5c5c5c;--line:#dedede;--soft:#f4f4f2;--y:#f6c945;--bad:#b3261e;--ok:#1d6b43}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;padding-bottom:calc(84px + env(safe-area-inset-bottom));word-break:keep-all;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap{display:flex;align-items:center;height:60px;gap:12px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.03em;margin-right:auto}
+.gear{border:0;background:none;width:48px;height:48px;margin-right:-12px;display:grid;place-items:center}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;min-height:64px;font-weight:600;font-size:15px;color:var(--sub);position:relative}
+nav button[aria-current=page]{color:var(--ink);font-weight:800}
+nav button[aria-current=page]:before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--ink)}
+.n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;background:var(--y);color:#141414;font-size:13px;font-weight:800;line-height:22px;text-align:center}
+h1{font-size:30px;line-height:1.25;font-weight:300;letter-spacing:-.04em;margin:32px 0 6px}
+.lead{margin:0 0 20px;color:var(--sub);font-size:15px}
+.msg{font-size:14px;min-height:22px;margin:8px 0;color:var(--sub)}
+.msg.bad{color:var(--bad)}
+.note{background:var(--soft);padding:14px 16px;font-size:14px;margin:16px 0}
+.note.y{background:#fdf3d3}
+.note.r{background:#fdeceb;color:#7d1a14}
+.b{border:1px solid var(--ink);background:#fff;min-height:48px;padding:0 16px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.b.k{background:var(--ink);color:#fff}
+.b.y{background:var(--y);border-color:var(--y);color:#141414}
+.b.g{border-color:var(--line);color:var(--sub);font-weight:500}
+.b:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>.b{flex:1 1 auto}
+input[type=text],input[type=password]{width:100%;min-height:52px;border:1px solid #9a9a9a;background:#fff;padding:0 14px;font-size:16px}
+textarea{display:block;width:100%;border:1px solid var(--line);background:#fff;padding:14px;font-size:16px;line-height:1.65;resize:vertical}
+.post{border-top:1px solid var(--line)}
+.post:last-child{border-bottom:1px solid var(--line)}
+.hd{width:100%;border:0;background:none;text-align:left;padding:18px 0;display:block}
+.k1{font-size:13px;color:var(--sub);display:flex;justify-content:space-between;gap:10px}
+.t{display:block;font-size:19px;font-weight:600;line-height:1.4;margin:3px 0 8px;letter-spacing:-.025em}
+.ch{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13.5px;color:var(--sub)}
+.ch b{font-weight:600;color:var(--ok)}
+.in{padding:0 0 22px}
+.lab{font-size:13px;font-weight:700;margin:14px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}
+.seg button{border:0;border-left:1px solid var(--ink);background:#fff;min-height:46px;font-size:14px;font-weight:600;padding:0 2px}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.card{border:1px solid var(--line);margin-top:-1px}
+.card>.hd{padding:0 16px;min-height:56px;display:flex;align-items:center;font-weight:700;font-size:16px}
+.card>.hd span{margin-left:auto;font-weight:500;font-size:13.5px;color:var(--sub)}
+.card.on{border-color:var(--ink);position:relative;z-index:1}
+.card .in{padding:0 16px 16px}
+.card .row{margin-top:10px}
+.grp{margin:0 0 36px}
+.grp h2{font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-.03em;margin:0 0 4px}
+.grp .k1{margin-bottom:14px;justify-content:flex-start}
+.day{font-size:14px;font-weight:700;margin:28px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.lg{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;min-height:64px}
+.lg div{flex:1;min-width:0}
+.lg strong{display:block;font-weight:600;line-height:1.4}
+.lg small{font-size:13.5px;color:var(--sub)}
+.lg button{border:0;background:none;min-width:64px;min-height:48px;color:var(--sub);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{padding:56px 0;text-align:center;color:var(--sub)}
+.empty b{display:block;font-size:20px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.login{max-width:420px;margin:0 auto;padding-top:9vh}
+.login .b{width:100%;margin-top:10px}
+dialog{border:0;padding:0;width:min(440px,100%);max-width:none;margin:auto auto 0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .p{padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+dialog h2{font-size:20px;margin:0 0 14px}
+dialog .b{width:100%;margin-top:8px}
+ol{padding-left:20px;margin:8px 0}
+@media(min-width:800px){body{padding-bottom:60px}header .wrap{height:76px}nav{position:static;border:0;padding:0;gap:26px}nav button{flex:none;min-height:76px;font-size:16px;padding:0}h1{font-size:38px;margin-top:48px}dialog{margin:auto}.bar{order:2}.gear{order:3}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+body{padding-bottom:48px}
+.wrap{max-width:1000px}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.top b{font-size:17px;font-weight:800;letter-spacing:-.03em}.top a{color:var(--sub);font-size:15px;min-height:48px;display:inline-flex;align-items:center;text-decoration:none}
+.top span{color:var(--sub);font-size:14px;margin-left:8px;font-weight:400}
+h1{font-size:31px;font-weight:700;margin:14px 0 14px;letter-spacing:-.045em;line-height:1.3}
+.nd{border-top:2px solid var(--ink)}
+.nd a{display:flex;gap:12px;align-items:center;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.nd a>span{flex:1;min-width:0;font-size:16.5px;line-height:1.45;font-weight:600}.nd small{display:block;font-weight:400;font-size:13.5px;color:var(--sub)}
+.nd em{font-style:normal;font-size:14.5px;font-weight:700;background:var(--y);padding:9px 12px;flex:none}.nd .bad em{background:#fdeceb;color:#a0211a}
+.all{border:0;background:none;padding:0;min-height:48px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;font-size:14.5px}
+.ask{display:flex;gap:8px;margin:22px 0 30px}.ask input{flex:1;min-width:0}.ask .b{min-height:52px;flex:none}
+.go{border-top:2px solid var(--ink)}
+.go a{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:88px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.go strong{font-size:22px;font-weight:800;letter-spacing:-.045em}.go p{margin:0;font-size:15px;line-height:1.5;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.go i{font-style:normal;color:var(--sub);font-size:20px}
+.mo{margin-top:22px}.mo summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:16px;list-style:none}.mo summary::-webkit-details-marker{display:none}.mo summary:after{content:"＋";margin-left:auto;color:var(--sub);font-weight:400}.mo[open] summary:after{content:"－"}
+.mo a{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:52px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:16px}.mo small{color:var(--sub);font-size:13.5px;text-align:right}
+@media(min-width:860px){.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:0 64px;align-items:start}h1{font-size:40px;margin-top:26px}.cols>div:last-child{padding-top:26px}}
+</style>
+</head>
+<body>
+<main id="main" class="wrap"></main>
+<script>
+(function(){
+"use strict";
+var API=(function(){ try{ return localStorage.getItem("mf_backend")||""; }catch(e){ return ""; } })()||"https://sns-agent-backend.onrender.com";
+var RENDER="https://dashboard.render.com/web/srv-dcltolnlot8c738i848g/env";
+var D=null, note="", noteBad=false, poll=0, all=false;
+var $=function(s,r){ return (r||document).querySelector(s); }, main=$("#main");
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function tok(v){ try{ if(v===undefined) return localStorage.getItem("hukkle_auth_token")||""; if(v){ localStorage.setItem("hukkle_auth_token",v); localStorage.setItem("authToken",v); } else { localStorage.removeItem("hukkle_auth_token"); localStorage.removeItem("authToken"); } }catch(e){} return v||""; }
+function say(t,bad){ note=t||""; noteBad=!!bad; var m=$("#msg"); if(m){ m.textContent=note; m.className="msg"+(noteBad?" bad":""); } }
+
+/* 서버 부르기. 무료 서버는 잠들 수 있어 90초까지 기다린다 */
+function call(path,body){
+  var c=new AbortController(), end=setTimeout(function(){ c.abort(); },90000), slow=setTimeout(function(){ say("서버를 깨우는 중이에요. 처음엔 1분쯤 걸려요."); },3500);
+  var o={signal:c.signal,headers:{}}; if(tok()) o.headers.Authorization="Bearer "+tok();
+  if(body){ o.method="POST"; o.headers["Content-Type"]="application/json"; o.body=JSON.stringify(body); }
+  return fetch(API+path,o).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){
+    if(r.status===401){ tok(""); login(); var e=new Error("다시 들어와 주세요"); e.auth=1; throw e; }
+    if(!r.ok||d.error){ throw new Error(d.error||"서버가 답하지 못했어요 ("+r.status+")"); } return d; }); },
+    function(e){ throw new Error(e.name==="AbortError"?"서버가 90초 동안 답하지 않았어요. 잠시 뒤 다시 눌러 주세요.":"서버에 닿지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."); })
+  .finally(function(){ clearTimeout(end); clearTimeout(slow); if(/깨우는 중/.test(note)) say(""); });
+}
+function fail(e){ if(!e.auth) say(e.message,true); }
+
+/* 들어가기 */
+function login(){
+  clearTimeout(poll); document.body.classList.remove("one");
+  main.innerHTML='<div class="login"><h1>들어가기</h1><form id="lf"><label class="lab" for="pw" style="display:block">비밀번호</label><input type="password" id="pw" autocomplete="current-password"><button class="b k" type="submit">들어가기</button></form><p id="msg" class="msg" role="status"></p><div id="nopw"></div></div>';
+  $("#lf").addEventListener("submit",function(e){ e.preventDefault(); var v=$("#pw").value, b=$("#lf button"); if(!v) return say("비밀번호를 적어 주세요.",true); b.disabled=true; say("확인하는 중이에요.");
+    call("/api/login",{password:v}).then(function(d){ if(!d.token) throw new Error("비밀번호가 맞지 않아요."); tok(d.token); say(""); start(); }).catch(function(x){ if(x.auth) say("비밀번호가 맞지 않아요.",true); else fail(x); }).finally(function(){ b.disabled=false; }); });
+  call("/api/auth-check").then(function(d){ var n=$("#nopw"); if(n&&d.required&&!d.passwordSet) n.innerHTML='<div class="note y"><b>아직 비밀번호를 정하지 않았어요.</b><ol><li>Render 설정을 엽니다.</li><li><b>ADMIN_PASSWORD</b>에 긴 비밀번호를 넣습니다.</li><li><b>SUPABASE_KEY</b>에 Supabase의 Secret key를 넣습니다.</li><li>저장하고 몇 분 뒤 여기로 돌아옵니다.</li></ol><a class="b" target="_blank" rel="noopener" href="'+RENDER+'">Render 설정 열기</a></div>'; }).catch(fail);
+}
+
+
+
+function msgp(){ return '<p id="msg" role="status" class="msg'+(noteBad?" bad":"")+'">'+esc(note)+'</p>'; }
+var MORE=[["고흥 소식","지역 소식과 지원사업","./goheung.html"],["공부방","잘된 영상 뜯어보기","./trend.html"],["글 나르기","티스토리 글을 SNS로","./flow.html"],["말맞춤 만들기 설정","하루 몇 편, 소재","./index.html?go=korean"],["동심파괴 문서","지난 기획과 결론","./index.html?go=dark"],["결재와 정기 일감","오늘 보고, 배운 것","./index.html?go=approve"],["팀 자리","부서별 작업","./index.html?go=dept"],["예전 지시 화면","파일을 붙여 지시할 때","./index.html?go=make"],["설정","열쇠와 연결","./index.html?go=settings"]];
+function keep(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k,JSON.stringify(v)); }catch(e){} return null; }
+function draw(){ var N=D.need||[], S=all?N:N.slice(0,3), t=new Date(), f=D.finals||{}, open=$(".mo")&&$(".mo").open, v=$("#tx")?$("#tx").value:"", foc=document.activeElement&&document.activeElement.id==="tx";
+  var go=[["대화","./crew.html",D.talk?D.talk.who+": "+D.talk.text:"팀에게 물어보고 맡기는 곳이에요"],["완성본","./finals.html",f.n?"새 완성본 "+f.n+"편"+(f.last?" · "+f.last:""):f.making?f.making+"편 만드는 중이에요":"새로 올라온 것은 없어요"],["신문","./paper.html",D.paper&&D.paper.text||"아침마다 새로 나와요"],["주식","./stock.html",D.stock&&D.stock.text||"장이 열리는 날 아침과 마감 뒤에 정리해요"]];
+  main.innerHTML='<div class="top"><div><b>민앤팜</b><span>'+(t.getMonth()+1)+"월 "+t.getDate()+"일 "+"일월화수목금토"[t.getDay()]+"요일"+'</span></div></div>'+'<div class="cols"><div><h1>'+(N.length?"봐 주실 것 "+N.length+"가지":"지금 하실 일은 없어요")+'</h1>'+msgp()
+    +(N.length?'<div class="nd">'+S.map(function(x){ return '<a href="./'+esc(x.to)+'"'+(x.bad?' class="bad"':"")+'><span><small>'+esc(x.who)+'</small>'+esc(x.text)+'</span><em>'+(x.bad?"막힘":"보기")+'</em></a>'; }).join("")+'</div>'+(N.length>3?'<button type="button" class="all" data-all>'+(all?"접기":"나머지 "+(N.length-3)+"가지 보기")+'</button>':""):"")
+    +'<form class="ask" id="ask"><input type="text" id="tx" aria-label="팀에게 말하기" placeholder="팀에게 말하기" autocomplete="off"><button class="b k" type="submit">보내기</button></form></div><div><nav class="go" style="position:static;display:block;border-top:2px solid var(--ink);padding:0" aria-label="메인">'+go.map(function(g){ return '<a href="'+g[1]+'"><strong>'+g[0]+'</strong><p>'+esc(g[2])+'</p><i aria-hidden="true">›</i></a>'; }).join("")+'</nav>'
+    +'<details class="mo"'+(open?" open":"")+'><summary>더 보기</summary>'+MORE.map(function(m){ return '<a href="'+m[2]+'"><span>'+m[0]+'</span><small>'+m[1]+'</small></a>'; }).join("")+'</details></div></div>'; if(v) $("#tx").value=v; if(foc) $("#tx").focus(); }
+function load(){ return call("/api/home").then(function(d){ D=d; keep("home_last",d); }); }
+function tick(){ clearTimeout(poll); poll=setTimeout(function(){ if(document.hidden) return tick(); load().then(function(){ draw(); tick(); }).catch(function(e){ if(!e.auth) tick(); }); },60000); }
+main.addEventListener("click",function(e){ if(e.target.closest("[data-all]")){ all=!all; draw(); } });
+main.addEventListener("submit",function(e){ if(e.target.id!=="ask") return; e.preventDefault(); var t=$("#tx").value.trim(); if(!t) return $("#tx").focus(); var b=$("#ask .b"); b.disabled=true; call("/api/room/say",{text:t}).then(function(){ location.href="./crew.html"; }).catch(function(x){ b.disabled=false; fail(x); }); });
+document.addEventListener("visibilitychange",function(){ if(!document.hidden&&D) load().then(draw).catch(function(){}); });
+/* 서버가 깨는 동안에는 지난번 화면을 먼저 보여 준다 */
+function start(){ D=keep("home_last"); if(D) draw(); else main.innerHTML='<h1>여는 중이에요</h1>'+msgp(); load().then(function(){ note=""; draw(); tick(); }).catch(function(e){ if(e.auth) return; if(D){ fail(e); return tick(); } main.innerHTML='<h1>연결하지 못했어요</h1><p class="msg bad">'+esc(e.message)+'</p><button type="button" class="b k" id="re">다시 해 보기</button>'; $("#re").onclick=start; }); }
+if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function(){});
+tok()?start():call("/api/auth-check").then(function(d){ d.required===false?start():login(); }).catch(login);
+})();
+</script>
+</body>
+</html>

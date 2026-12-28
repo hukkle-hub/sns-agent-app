@@ -1,8 +1,8 @@
 {
   "name": "민앤팜 팀에이전트",
   "short_name": "팀에이전트",
-  "description": "티스토리 글을 SNS와 홈페이지로",
-  "start_url": "./index.html",
+  "description": "에이전트 팀과 이야기하고, 완성본과 신문을 보는 곳",
+  "start_url": "./home.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

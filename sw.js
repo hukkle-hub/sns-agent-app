@@ -1,5 +1,5 @@
 // ===== Service Worker — 항상 최신 유지(캐시 갇힘 근본 차단) =====
-const CACHE = "agent-platform-v395";
+const CACHE = "agent-platform-v396";
 const ASSETS = ["./manifest.json","./icon-192.png","./icon-512.png","./assets/malmatchum-presenter-poses.png","./assets/malmatchum-lounge-bgm-sfx.mp3"]; // HTML/sw는 캐시 목록에서 제외(항상 새로 받음)
 
 self.addEventListener("install", e => {
@@ -42,7 +42,7 @@ self.addEventListener("fetch", e => {
           caches.open(CACHE).then(c => c.put(req, copy)).catch(()=>{});
           return r;
         })
-        .catch(() => caches.match(req).then(r => r || caches.match("./index.html")))
+        .catch(() => caches.match(req).then(r => r || caches.match("./home.html")))
     );
     return;
   }
@@ -81,6 +81,6 @@ self.addEventListener("notificationclick", e => {
   e.notification.close();
   e.waitUntil(clients.matchAll({ type: "window" }).then(ws => {
     for (const w of ws) { if ("focus" in w) return w.focus(); }
-    return clients.openWindow("./index.html");
+    return clients.openWindow("./home.html");
   }));
 });
